@@ -1,0 +1,14 @@
+name: Ludo rules
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression cases and 500 seeded full matches
+        shell: pwsh
+        run: ./Tools/test-rules.ps1
